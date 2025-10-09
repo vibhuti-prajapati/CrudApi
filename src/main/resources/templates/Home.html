@@ -1,0 +1,33 @@
+<!DOCTYPE html >
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+<div th:replace="Fragments/Navbar :: navbar"></div>
+<table class="table table-hover" >
+    <thead>
+    <tr >
+        <th th:scope="col">#</th>
+        <th scope="col">First</th>
+        <th scope="col">Last</th>
+        <th scope="col">gender</th>
+        <th scope="col">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr  th:each="actor : ${actor}">
+        <th th:text="${actor.id}" scope="row"></th>
+        <td th:text="${actor.firstName}"></td>
+        <td th:text="${actor.lastName}"></td>
+        <td th:text="${actor.gender}"></td>
+        <td><a th:href="@{/edit/{id} (id=${actor.id})}" class="btn btn-sm btn-primary">Edit</a></td>
+    </tr>
+    </tbody>
+</table></body>
+</html>
